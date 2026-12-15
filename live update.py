@@ -569,8 +569,10 @@ def generate_html_from_data(matrix_df: pd.DataFrame, summary_df: pd.DataFrame) -
 </html>
 """
     
-    with open("mtg_standard_matchup_matrix.html", "w", encoding="utf-8") as f:
-        f.write(html_content)
+    os.makedirs("docs", exist_ok=True)
+    for path in ("mtg_standard_matchup_matrix.html", "docs/index.html"):
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(html_content)
 
 
 def main() -> None:
@@ -614,7 +616,7 @@ def main() -> None:
     print("Saved raw response backup to raw_tournaments.json")
     
     generate_html_from_data(matrix_df, summary_df)
-    print("Generated/updated mtg_standard_matchup_matrix.html")
+    print("Generated/updated mtg_standard_matchup_matrix.html and docs/index.html")
 
 
 if __name__ == "__main__":
